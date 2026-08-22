@@ -1,0 +1,971 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Staging / Feature Preview</title>    <style>
+        /* Password Overlay Styling */
+        #login-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #111;
+            color: #fff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            font-family: system-ui, -apple-system, sans-serif;
+        }
+        .login-box {
+            background: #222;
+            padding: 30px;
+            border-radius: 8px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+            max-width: 320px;
+            width: 90%;
+        }
+        .login-box input {
+            width: 100%;
+            padding: 10px;
+            margin: 15px 0;
+            border-radius: 4px;
+            border: 1px solid #444;
+            box-sizing: border-box;
+            background: #333;
+            color: #fff;
+        }
+        .login-box button {
+            width: 100%;
+            padding: 10px;
+            background: #007bff;
+            border: none;
+            color: white;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        .error-msg {
+            color: #ff5555;
+            font-size: 0.85rem;
+            display: none;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- PASSWORD OVERLAY -->
+    <div id="login-overlay">
+        <div class="login-box">
+            <h3>Internal Preview</h3>
+            <p style="font-size: 0.9rem; color: #aaa;">Enter the password to access feature testing.</p>
+            <input type="password" id="pass-input" placeholder="Enter password" onkeypress="handleKeyPress(event)">
+            <button onclick="checkPassword()">Access Site</button>
+            <p id="error-msg" class="error-msg">Incorrect password. Please try again.</p>
+        </div>
+    </div>
+
+    <!-- MAIN WEBSITE CONTENT (HIDDEN BY DEFAULT) -->
+    <div id="protected-content" style="display: none;">
+        
+        <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JUST ARCHITECTURE | PROMED CONSULTING ENTERPRISE</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        navy: {
+                            DEFAULT: '#0B192C',
+                            dark: '#050C17',
+                            light: '#1E293B'
+                        },
+                        copper: {
+                            DEFAULT: '#C48E53',
+                            hover: '#A6733D'
+                        },
+                        ice: '#F8FAFC'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Dynamic Ken Burns Animation for Hero Background */
+        @keyframes kenburns {
+            0% {
+                transform: scale(1) translate(0%, 0%);
+            }
+            50% {
+                transform: scale(1.12) translate(-1.5%, -1%);
+            }
+            100% {
+                transform: scale(1) translate(0%, 0%);
+            }
+        }
+
+        .animate-kenburns {
+            animation: kenburns 20s ease-in-out infinite alternate;
+        }
+
+        /* Text Shadow helper for overlay readability */
+        .text-glow {
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.85);
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased flex flex-col min-h-screen relative">
+
+    <!-- HEADER / NAVIGATION BAR -->
+    <header class="bg-navy text-white sticky top-0 z-50 border-b border-copper/30 shadow-md">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex justify-between items-center">
+            
+            <!-- BRAND LOGO BLOCK (LEFT CORNER) -->
+            <div class="cursor-pointer" onclick="showPage('home')">
+                <div data-i18n="brand-tag" class="text-[10px] sm:text-xs uppercase tracking-widest text-slate-300 font-semibold mb-0.5">
+                    STRATEGIC JOINT PLATFORM
+                </div>
+                <div class="leading-tight font-bold text-copper text-xs sm:text-base tracking-wide uppercase">
+                    <div>JUST ARCHITECTURE | PROMED CONSULTING</div>
+                    <div>ENTERPRISE</div>
+                </div>
+            </div>
+
+            <!-- RIGHT NAVIGATION CONTROLS: HOME, LANG SELECT, 3-LINE MENU BUTTON -->
+            <div class="flex items-center gap-3 sm:gap-5">
+                
+                <!-- HOME BUTTON -->
+                <button onclick="showPage('home')" id="nav-home" data-i18n="nav-home" class="nav-btn text-copper hover:text-white text-xs sm:text-sm font-semibold tracking-wider transition uppercase">
+                    HOME
+                </button>
+
+                <!-- LANGUAGE SELECTOR -->
+                <div class="border-l border-slate-700 pl-3 text-xs font-semibold text-slate-300 flex items-center gap-1.5">
+                    <span class="text-copper hidden sm:inline">LANG:</span>
+                    <select id="langSelect" onchange="changeLanguage(this.value)" class="bg-navy-light text-white border border-slate-700 rounded px-1.5 py-1 text-xs focus:outline-none focus:border-copper cursor-pointer">
+                        <option value="en">English</option>
+                        <option value="zh">中文</option>
+                        <option value="bm">Bahasa Melayu</option>
+                        <option value="vn">Tiếng Việt</option>
+                    </select>
+                </div>
+
+                <!-- THREE-LINE HAMBURGER MENU BUTTON -->
+                <button onclick="toggleMobileMenu()" aria-label="Toggle Navigation Menu" class="text-slate-300 hover:text-copper focus:outline-none p-1 transition">
+                    <svg class="w-6 h-6 sm:w-7 sm:h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                    </svg>
+                </button>
+
+            </div>
+
+        </div>
+    </header>
+
+    <!-- SLIDE-OUT SELECTION MENU OVERLAY -->
+    <div id="mobile-menu-overlay" onclick="toggleMobileMenu()" class="fixed inset-0 bg-navy/80 backdrop-blur-sm z-50 hidden transition-opacity duration-300"></div>
+
+    <!-- SLIDE-OUT SELECTION MENU PANEL -->
+    <div id="mobile-menu-panel" class="fixed top-0 right-0 w-72 sm:w-80 h-full bg-navy text-white z-50 shadow-2xl transform translate-x-full transition-transform duration-300 ease-in-out border-l border-copper/30 flex flex-col justify-between p-6">
+        <div>
+            <!-- MENU TOP BAR WITH CLOSE BUTTON -->
+            <div class="flex justify-between items-center pb-6 border-b border-slate-800 mb-6">
+                <span class="text-xs font-bold text-copper uppercase tracking-widest">Select Page</span>
+                <button onclick="toggleMobileMenu()" aria-label="Close Menu" class="text-slate-400 hover:text-white p-1">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                    </svg>
+                </button>
+            </div>
+
+            <!-- SELECTION BUTTONS -->
+            <nav class="flex flex-col space-y-4">
+                <button onclick="selectAndClose('capabilities')" id="menu-capabilities" data-i18n="nav-capabilities" class="text-left py-2 px-3 rounded hover:bg-navy-light text-slate-200 hover:text-copper text-sm font-semibold tracking-wider transition">
+                    CAPABILITIES
+                </button>
+                <button onclick="selectAndClose('explore')" id="menu-explore" data-i18n="nav-explore" class="text-left py-2 px-3 rounded hover:bg-navy-light text-slate-200 hover:text-copper text-sm font-semibold tracking-wider transition">
+                    EXPLORE
+                </button>
+                <button onclick="selectAndClose('awards')" id="menu-awards" data-i18n="nav-awards" class="text-left py-2 px-3 rounded hover:bg-navy-light text-slate-200 hover:text-copper text-sm font-semibold tracking-wider transition">
+                    AWARDS
+                </button>
+                <button onclick="selectAndClose('publications')" id="menu-publications" data-i18n="nav-publications" class="text-left py-2 px-3 rounded hover:bg-navy-light text-slate-200 hover:text-copper text-sm font-semibold tracking-wider transition">
+                    PUBLICATIONS
+                </button>
+                <button onclick="selectAndClose('contact')" id="menu-contact" data-i18n="nav-contact" class="text-left py-2 px-3 rounded hover:bg-navy-light text-slate-200 hover:text-copper text-sm font-semibold tracking-wider transition">
+                    CONTACT
+                </button>
+            </nav>
+        </div>
+
+        <div class="pt-6 border-t border-slate-800 text-center">
+            <p class="text-[10px] text-slate-400 uppercase tracking-widest font-semibold">
+                JUST ARCHITECTURE | PROMED CONSULTING
+            </p>
+        </div>
+    </div>
+
+    <!-- MAIN CONTENT AREA -->
+    <main class="flex-grow">
+
+        <!-- ================= PAGE 1: HOME (HERO & EXECUTIVE STATEMENT ONLY) ================= -->
+        <section id="page-home" class="page-content">
+            
+            <!-- DYNAMIC HERO SECTION WITH MODERN HOSPITAL INTERIOR PICTURE & HIGH-LEGIBILITY OVERLAY -->
+            <div class="relative min-h-[620px] flex items-center justify-center overflow-hidden">
+                
+                <!-- Animated Background Image Container -->
+                <div class="absolute inset-0 z-0 overflow-hidden">
+                    <div class="w-full h-full bg-cover bg-center transform animate-kenburns"
+                         style="background-image: url('https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?q=80&w=2000&auto=format&fit=crop');">
+                    </div>
+                    
+                    <!-- Dark Gradient Overlays for Text Readability -->
+                    <div class="absolute inset-0 bg-gradient-to-b from-navy/90 via-navy/75 to-navy/90"></div>
+                    <div class="absolute inset-0 bg-navy/30 backdrop-blur-[1px]"></div>
+                </div>
+
+                <!-- Hero Text Content Layer -->
+                <div class="relative z-10 max-w-4xl mx-auto px-4 py-20 text-center text-white">
+                    <span data-i18n="hero-tag" class="inline-block bg-copper/20 text-copper border border-copper/50 backdrop-blur-md px-4 py-1.5 rounded-full text-xs font-bold tracking-wider uppercase mb-6 shadow-md">
+                        Two Specialist Practices. One Integrated Platform. Flexible by Design Intent.
+                    </span>
+                    
+                    <h1 data-i18n="hero-title" class="text-3xl sm:text-5xl font-extrabold tracking-tight mb-4 leading-tight text-glow">
+                        DESIGNING INTELLIGENT HEALTHCARE ENVIRONMENTS
+                    </h1>
+                    
+                    <p data-i18n="hero-subtitle" class="text-base sm:text-lg text-slate-200 mb-8 max-w-2xl mx-auto font-light text-glow">
+                        Synchronized Urban Master Planning, Medical Space Planning &amp; Client-Side Engineering
+                    </p>
+                    
+                    <div class="flex flex-col sm:flex-row justify-center gap-4">
+                        <button onclick="showPage('capabilities')" data-i18n="btn-discover" class="bg-copper hover:bg-copper-hover text-navy font-bold px-6 py-3 rounded text-sm uppercase tracking-wider transition shadow-xl">
+                            DISCOVER WHAT WE CREATE
+                        </button>
+                        <button onclick="showPage('contact')" data-i18n="btn-achieve" class="bg-navy/60 hover:bg-copper border border-copper text-copper hover:text-navy font-bold px-6 py-3 rounded text-sm uppercase tracking-wider transition backdrop-blur-sm shadow-xl">
+                            TELL US WHAT YOU WANT TO ACHIEVE
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- EXECUTIVE STATEMENT -->
+            <div class="bg-navy-light text-white py-10 px-4 border-b border-copper/20">
+                <div class="max-w-4xl mx-auto text-center">
+                    <blockquote data-i18n="quote-text" class="text-base sm:text-lg italic font-light text-slate-200 mb-3">
+                        &quot;By uniting architectural master planning natively with medical planning, engineering and clinical operational leadership, we eliminate costly mid-construction re-works and accelerate facility commissioning.&quot;
+                    </blockquote>
+                    <p class="text-xs uppercase tracking-widest text-copper font-bold">
+                        -- JUST ARCHITECTURE | PROMED CONSULTING ENTERPRISE STRATEGIC JOINT PLATFORM
+                    </p>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- ================= PAGE 2: CAPABILITIES (DISCOVER WHAT WE CREATE) ================= -->
+        <section id="page-capabilities" class="page-content hidden">
+            <div id="capabilities-section" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 transition-all duration-500">
+                <div class="text-center mb-12">
+                    <span data-i18n="cap-tag" class="text-xs font-bold text-copper uppercase tracking-widest block">Comprehensive Practice Scopes</span>
+                    <h2 data-i18n="cap-title" class="text-3xl font-bold text-navy uppercase tracking-wide mt-1">DISCOVER WHAT WE CREATE</h2>
+                    <p data-i18n="cap-sub" class="text-sm text-slate-500 mt-2 max-w-2xl mx-auto">End-to-end expertise spanning multi-disciplinary design, clinical engineering, and strategic development governance.</p>
+                </div>
+
+                <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <div class="bg-white p-6 rounded border-t-4 border-navy shadow-sm">
+                        <div class="text-copper font-bold text-lg mb-2">1</div>
+                        <h3 data-i18n="cap-1-title" class="font-bold text-navy text-base mb-2">Architecture &amp; Master Planning</h3>
+                        <p data-i18n="cap-1-desc" class="text-xs text-slate-600">Town Planning, Township Master Planning, High-Density Commercial &amp; Mixed-Use Developments.</p>
+                    </div>
+
+                    <div class="bg-white p-6 rounded border-t-4 border-copper shadow-sm">
+                        <div class="text-copper font-bold text-lg mb-2">2</div>
+                        <h3 data-i18n="cap-2-title" class="font-bold text-navy text-base mb-2">Hospital Development &amp; Medical Planning</h3>
+                        <p data-i18n="cap-2-desc" class="text-xs text-slate-600">300-500 Bed Department Stacking, Clinical Spatial Layouts, Operational Flow Optimization.</p>
+                    </div>
+
+                    <div class="bg-white p-6 rounded border-t-4 border-navy shadow-sm">
+                        <div class="text-copper font-bold text-lg mb-2">3</div>
+                        <h3 data-i18n="cap-3-title" class="font-bold text-navy text-base mb-2">Medical Equipment &amp; Engineering Advisory</h3>
+                        <p data-i18n="cap-3-desc" class="text-xs text-slate-600">Client-Side M&amp;E Peer Review, Medical Gas Systems, Clean Air Isolation, Vendor Coordination.</p>
+                    </div>
+
+                    <div class="bg-white p-6 rounded border-t-4 border-copper shadow-sm">
+                        <div class="text-copper font-bold text-lg mb-2">4</div>
+                        <h3 data-i18n="cap-4-title" class="font-bold text-navy text-base mb-2">Project Management &amp; Governance</h3>
+                        <p data-i18n="cap-4-desc" class="text-xs text-slate-600">Authority Submissions, MOH Licensing Oversight, Commissioning &amp; Quality Assurance.</p>
+                    </div>
+                </div>
+
+                <div class="mt-12 text-center bg-ice p-8 rounded border border-slate-200">
+                    <h3 data-i18n="cap-footer-title" class="font-bold text-navy mb-2">Want to see our physical work and on-site engineering in action?</h3>
+                    <button onclick="showPage('explore')" data-i18n="btn-visit-gallery" class="bg-navy hover:bg-copper text-white hover:text-navy font-bold px-6 py-2.5 rounded text-xs uppercase tracking-wider transition">
+                        VISIT OUR PHOTO &amp; VIDEO GALLERY (EXPLORE) &rarr;
+                    </button>
+                </div>
+
+                <div class="mt-12 text-center">
+                    <button onclick="showPage('home')" data-i18n="btn-back-home" class="text-xs font-bold text-slate-500 hover:text-navy uppercase">&larr; Return to Home</button>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- ================= PAGE 3: EXPLORE (GALLERY / MEDIA) ================= -->
+        <section id="page-explore" class="page-content hidden py-12 px-4 max-w-7xl mx-auto">
+            <div class="mb-8 border-b pb-4">
+                <span data-i18n="exp-tag" class="text-xs font-bold text-copper uppercase tracking-widest">Visual Portfolio</span>
+                <h2 data-i18n="exp-title" class="text-3xl font-bold text-navy">EXPLORE: GALLERY, VIDEOS &amp; WORKING SNAPSHOTS</h2>
+                <p data-i18n="exp-sub" class="text-sm text-slate-500 mt-1">A visual record of our healthcare projects, master planning developments, and on-site clinical coordination.</p>
+            </div>
+
+            <!-- SECTION 1: PHOTO GALLERY -->
+            <div class="mb-12">
+                <h3 data-i18n="exp-sec-1" class="text-lg font-bold text-navy border-l-4 border-copper pl-3 mb-6">1. Photo Gallery</h3>
+                
+                <!-- Healthcare Subcategory -->
+                <h4 class="text-md font-bold text-copper mb-4 uppercase tracking-wider">Healthcare Projects</h4>
+                <div class="grid md:grid-cols-3 gap-6 mb-8">
+                    <div class="bg-white rounded overflow-hidden border border-slate-200 shadow-sm">
+                        <div class="h-48 bg-cover bg-center" style="background-image: url('image/MEH-01.jpg');"></div>
+                        <div class="p-4">
+                            <span class="text-[10px] font-bold text-copper uppercase">Completed Hospital Project</span>
+                            <h4 class="font-bold text-navy text-sm mt-1">Mount Elizabeth Novena Hospital</h4>
+                            <p class="text-xs text-slate-500 mt-1">Singapore | Integrated Tertiary Care Facility</p>
+                        </div>
+                    </div>
+                    <div class="bg-white rounded overflow-hidden border border-slate-200 shadow-sm">
+                        <div class="h-48 bg-cover bg-center" style="background-image: url('image/GHL-01.jpg');"></div>
+                        <div class="p-4">
+                            <span class="text-[10px] font-bold text-copper uppercase">Medical Center</span>
+                            <h4 class="font-bold text-navy text-sm mt-1">Gleneagles Medical Centre</h4>
+                            <p class="text-xs text-slate-500 mt-1">Singapore | Clinical &amp; Diagnostic Hub</p>
+                        </div>
+                    </div>
+                    <div class="bg-white rounded overflow-hidden border border-slate-200 shadow-sm">
+                        <div class="h-48 bg-cover bg-center" style="background-image: url('image/HPH-01.jpg');"></div>
+                        <div class="p-4">
+                            <span class="text-[10px] font-bold text-copper uppercase">International Care</span>
+                            <h4 class="font-bold text-navy text-sm mt-1">Bệnh viện Quốc tế Hạnh Phúc</h4>
+                            <p class="text-xs text-slate-500 mt-1">Vietnam | Specialist Women &amp; Children Center</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Non-Healthcare Subcategory -->
+                <h4 class="text-md font-bold text-copper mb-4 uppercase tracking-wider">Non-Healthcare &amp; Commercial Developments</h4>
+                <div class="grid md:grid-cols-3 gap-6">
+                    <div class="bg-white rounded overflow-hidden border border-slate-200 shadow-sm">
+                        <div class="h-48 bg-cover bg-center" style="background-image: url('image/Award1.jpg');"></div>
+                        <div class="p-4">
+                            <span class="text-[10px] font-bold text-copper uppercase">Hospitality</span>
+                            <h4 class="font-bold text-navy text-sm mt-1">Cliffside Eco Resort</h4>
+                            <p class="text-xs text-slate-500 mt-1">Master Planning &amp; Luxury Villas</p>
+                        </div>
+                    </div>
+                    <div class="bg-white rounded overflow-hidden border border-slate-200 shadow-sm">
+                        <div class="h-48 bg-cover bg-center" style="background-image: url('image/Award2.jpg');"></div>
+                        <div class="p-4">
+                            <span class="text-[10px] font-bold text-copper uppercase">Commercial High-Rise</span>
+                            <h4 class="font-bold text-navy text-sm mt-1">PCD Tower &amp; Luxury Lobby</h4>
+                            <p class="text-xs text-slate-500 mt-1">Mixed-Use Commercial HQ</p>
+                        </div>
+                    </div>
+                    <div class="bg-white rounded overflow-hidden border border-slate-200 shadow-sm">
+                        <div class="h-48 bg-cover bg-center" style="background-image: url('image/Mix-D1.jpg');"></div>
+                        <div class="p-4">
+                            <span class="text-[10px] font-bold text-copper uppercase">Urban Refurbishment</span>
+                            <h4 class="font-bold text-navy text-sm mt-1">KL Tower Refurbishment &amp; Mall</h4>
+                            <p class="text-xs text-slate-500 mt-1">Bukit Nanas, Kuala Lumpur</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SECTION 2: VIDEOS SHOWCASE -->
+            <div class="mb-12">
+                <h3 data-i18n="exp-sec-2" class="text-lg font-bold text-navy border-l-4 border-copper pl-3 mb-6">2. Video Showcase</h3>
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div class="bg-navy text-white p-8 rounded flex flex-col justify-center items-center text-center min-h-[200px]">
+                        <span class="text-copper text-xs font-bold uppercase tracking-widest mb-2">[3D Flythrough / Walkthrough Video]</span>
+                        <p data-i18n="exp-vid-1" class="text-xs text-slate-300">Intelligent Healthcare Facility Spatial Walkthrough</p>
+                    </div>
+                    <div class="bg-navy text-white p-8 rounded flex flex-col justify-center items-center text-center min-h-[200px]">
+                        <span class="text-copper text-xs font-bold uppercase tracking-widest mb-2">[Master Planning Video]</span>
+                        <p data-i18n="exp-vid-2" class="text-xs text-slate-300">Township Master Planning &amp; Land Yield Optimization Flyover</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SECTION 3: WORKING SNAPSHOTS -->
+            <div class="mb-12">
+                <h3 data-i18n="exp-sec-3" class="text-lg font-bold text-navy border-l-4 border-copper pl-3 mb-6">3. Working Snapshots &amp; On-Site Engineering</h3>
+                <div class="grid md:grid-cols-3 gap-6">
+                    <div class="bg-white p-6 rounded border border-slate-200 shadow-sm">
+                        <span data-i18n="exp-snap-1-tag" class="text-[10px] font-bold text-copper uppercase">Site Work Snapshot</span>
+                        <h4 data-i18n="exp-snap-1-title" class="font-bold text-navy text-sm mt-1">M&amp;E Peer Review Inspections</h4>
+                        <p data-i18n="exp-snap-1-desc" class="text-xs text-slate-500 mt-2">Client-side inspection of medical gas infrastructure and backup UPS power grids.</p>
+                    </div>
+                    <div class="bg-white p-6 rounded border border-slate-200 shadow-sm">
+                        <span data-i18n="exp-snap-2-tag" class="text-[10px] font-bold text-copper uppercase">Coordination Workshop</span>
+                        <h4 data-i18n="exp-snap-2-title" class="font-bold text-navy text-sm mt-1">Biomedical Equipment Integration</h4>
+                        <p data-i18n="exp-snap-2-desc" class="text-xs text-slate-500 mt-2">Harmonizing spatial shielding requirements with vendor technical equipment specs.</p>
+                    </div>
+                    <div class="bg-white p-6 rounded border border-slate-200 shadow-sm">
+                        <span data-i18n="exp-snap-3-tag" class="text-[10px] font-bold text-copper uppercase">Planning Workshop</span>
+                        <h4 data-i18n="exp-snap-3-title" class="font-bold text-navy text-sm mt-1">Department Stacking Sessions</h4>
+                        <p data-i18n="exp-snap-3-desc" class="text-xs text-slate-500 mt-2">Synchronizing clinical flows between emergency departments, operating theaters, and ICUs.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-12 text-center">
+                <button onclick="showPage('home')" data-i18n="btn-back-home" class="text-xs font-bold text-slate-500 hover:text-navy uppercase">&larr; Return to Home</button>
+            </div>
+        </section>
+
+
+        <!-- ================= PAGE 4: AWARDS ================= -->
+        <section id="page-awards" class="page-content hidden py-12 px-4 max-w-6xl mx-auto">
+            <div class="mb-8 border-b pb-4">
+                <span data-i18n="award-tag" class="text-xs font-bold text-copper uppercase tracking-widest">Recognition &amp; Credentials</span>
+                <h2 data-i18n="award-title" class="text-3xl font-bold text-navy">AWARDS &amp; ACCREDITATIONS</h2>
+                <p class="text-sm text-slate-500 mt-1">Recognized for excellence in commercial, residential, and healthcare architectural solutions.</p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="bg-white p-6 rounded border border-slate-200 shadow-sm">
+                    <span class="inline-block px-2.5 py-1 bg-amber-100 text-amber-800 text-[10px] font-bold rounded mb-3">2024 PAM AWARD</span>
+                    <h3 class="font-bold text-navy text-base mb-1">Best Commercial Mixed Development</h3>
+                    <p class="text-xs text-slate-500">CyberSouth Mixed Development Project</p>
+                </div>
+                <div class="bg-white p-6 rounded border border-slate-200 shadow-sm">
+                    <span class="inline-block px-2.5 py-1 bg-amber-100 text-amber-800 text-[10px] font-bold rounded mb-3">2023 STAR PROPERTY AWARD</span>
+                    <h3 class="font-bold text-navy text-base mb-1">Best Affordable Housing</h3>
+                    <p class="text-xs text-slate-500">Casa Embun Development, Cybersouth</p>
+                </div>
+                <div class="bg-white p-6 rounded border border-slate-200 shadow-sm">
+                    <span class="inline-block px-2.5 py-1 bg-amber-100 text-amber-800 text-[10px] font-bold rounded mb-3">2018 PROPERTY INSIGHT AWARD</span>
+                    <h3 class="font-bold text-navy text-base mb-1">Best Commercial Development Award</h3>
+                    <p class="text-xs text-slate-500">20 Rivertree, Serdang</p>
+                </div>
+                <div class="bg-white p-6 rounded border border-slate-200 shadow-sm md:col-span-2 lg:col-span-3">
+                    <span class="inline-block px-2.5 py-1 bg-amber-100 text-amber-800 text-[10px] font-bold rounded mb-3">2015 PRESTIGIOUS DEVELOPER AWARD</span>
+                    <h3 class="font-bold text-navy text-base mb-1">Malaysia Property Insight Prestigious Developer Award</h3>
+                    <p class="text-xs text-slate-500">Acknowledging executive leadership and architectural track record across premier developments.</p>
+                </div>
+            </div>
+
+            <div class="mt-12 text-center">
+                <button onclick="showPage('home')" data-i18n="btn-back-home" class="text-xs font-bold text-slate-500 hover:text-navy uppercase">&larr; Return to Home</button>
+            </div>
+        </section>
+
+
+        <!-- ================= PAGE 5: PUBLICATIONS ================= -->
+        <section id="page-publications" class="page-content hidden py-12 px-4 max-w-5xl mx-auto">
+            <div class="mb-8 border-b pb-4">
+                <span data-i18n="pub-tag" class="text-xs font-bold text-copper uppercase tracking-widest">Thought Leadership</span>
+                <h2 data-i18n="pub-title" class="text-3xl font-bold text-navy">PUBLICATIONS &amp; KNOWLEDGE LIBRARY</h2>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-6">
+                <div class="bg-white p-6 rounded border border-slate-200 shadow-sm">
+                    <span data-i18n="pub-p1-tag" class="text-[10px] font-bold text-copper uppercase">Whitepaper</span>
+                    <h3 data-i18n="pub-p1-title" class="font-bold text-navy text-base mt-1">Client-Side M&amp;E Peer Review in Tertiary Hospitals</h3>
+                    <p data-i18n="pub-p1-desc" class="text-xs text-slate-500 mt-2">Mitigating operational risks and infrastructure rework in 300-500 bed acute care facilities.</p>
+                </div>
+                <div class="bg-white p-6 rounded border border-slate-200 shadow-sm flex flex-col justify-center items-center text-center">
+                    <span class="text-xs text-slate-400 font-bold uppercase tracking-wider mb-2">[KNOWLEDGE LIBRARY FRAMEWORK]</span>
+                    <p data-i18n="pub-p2-desc" class="text-xs text-slate-500">Articles covering Town Planning, Medical Space Stacking, and MOH Licensing.</p>
+                </div>
+            </div>
+
+            <div class="mt-12 text-center">
+                <button onclick="showPage('home')" data-i18n="btn-back-home" class="text-xs font-bold text-slate-500 hover:text-navy uppercase">&larr; Return to Home</button>
+            </div>
+        </section>
+
+
+        <!-- ================= PAGE 6: CONTACT ================= -->
+        <section id="page-contact" class="page-content hidden py-12 px-4 max-w-7xl mx-auto">
+            <div class="mb-8 border-b pb-4">
+                <span data-i18n="contact-tag" class="text-xs font-bold text-copper uppercase tracking-widest">Connect With Our Platform</span>
+                <h2 data-i18n="contact-title" class="text-3xl font-bold text-navy">TELL US WHAT YOU WANT TO ACHIEVE</h2>
+                <p data-i18n="contact-sub" class="text-sm text-slate-500 mt-1">Target Markets: Singapore | Malaysia | SE Asia</p>
+            </div>
+
+            <div class="grid lg:grid-cols-2 gap-12">
+                <!-- SMART SCOPE ENQUIRY FORM -->
+                <div class="bg-white p-8 rounded border border-slate-200 shadow-sm">
+                    <h3 data-i18n="form-title" class="text-lg font-bold text-navy mb-4">PROJECT ENQUIRY FORM</h3>
+                    <form onsubmit="event.preventDefault(); alert('Enquiry Submitted Successfully.');">
+                        <div class="mb-4">
+                            <label data-i18n="form-lbl-name" class="block text-xs font-bold text-slate-700 uppercase mb-1">Full Name</label>
+                            <input type="text" required class="w-full border border-slate-300 rounded px-3 py-2 text-xs focus:outline-none focus:border-copper">
+                        </div>
+                        <div class="mb-4">
+                            <label data-i18n="form-lbl-email" class="block text-xs font-bold text-slate-700 uppercase mb-1">Email Address</label>
+                            <input type="email" required class="w-full border border-slate-300 rounded px-3 py-2 text-xs focus:outline-none focus:border-copper">
+                        </div>
+                        <div class="mb-4">
+                            <label data-i18n="form-lbl-scope" class="block text-xs font-bold text-slate-700 uppercase mb-1">Required Scope (Check all that apply)</label>
+                            <div class="space-y-1.5 text-xs text-slate-600">
+                                <label class="flex items-center"><input type="checkbox" class="mr-2"> <span data-i18n="scope-1">Master Planning &amp; Town Planning</span></label>
+                                <label class="flex items-center"><input type="checkbox" class="mr-2"> <span data-i18n="scope-2">Architectural Design (Commercial / Residential / Mixed-Use)</span></label>
+                                <label class="flex items-center"><input type="checkbox" class="mr-2"> <span data-i18n="scope-3">Hospital Development &amp; Medical Space Planning</span></label>
+                                <label class="flex items-center"><input type="checkbox" class="mr-2"> <span data-i18n="scope-4">Client-Side M&amp;E Engineering Review &amp; Equipment Advisory</span></label>
+                                <label class="flex items-center"><input type="checkbox" class="mr-2"> <span data-i18n="scope-5">Project Management &amp; Governance</span></label>
+                                <label class="flex items-center"><input type="checkbox" class="mr-2"> <span data-i18n="scope-6">Full Integrated Advisory Package</span></label>
+                            </div>
+                        </div>
+                        <div class="mb-6">
+                            <label data-i18n="form-lbl-obj" class="block text-xs font-bold text-slate-700 uppercase mb-1">Project Objectives</label>
+                            <textarea rows="4" class="w-full border border-slate-300 rounded px-3 py-2 text-xs focus:outline-none focus:border-copper" placeholder="Describe what you want to achieve..."></textarea>
+                        </div>
+                        <button type="submit" data-i18n="btn-submit" class="w-full bg-navy text-white font-bold py-3 rounded text-xs uppercase tracking-wider hover:bg-copper hover:text-navy transition">
+                            SUBMIT ENQUIRY
+                        </button>
+                    </form>
+                </div>
+
+                <!-- OFFICE LOCATIONS -->
+                <div class="space-y-6">
+                    <!-- KL HEAD OFFICE -->
+                    <div class="bg-navy text-white p-6 rounded border-l-4 border-copper">
+                        <span data-i18n="off-1-tag" class="text-xs font-bold text-copper uppercase tracking-wider">Head Office (Architectural &amp; Master Planning)</span>
+                        <h4 class="font-bold text-base mt-1">JUST ARCHITECTURE SERVICES</h4>
+                        <p class="text-xs text-slate-300 mt-2">Strata Suite 8-6, Menara 1, KL Eco City, Jalan Bangsar, Pantai Baru 59200, Kuala Lumpur, Malaysia</p>
+                        <p class="text-xs text-slate-300 mt-2">Tel: +603-22018981 | Email: info@justakitekk.com</p>
+                    </div>
+
+                    <!-- JOHOR BAHRU OFFICE -->
+                    <div class="bg-white p-6 rounded border border-slate-200 border-l-4 border-copper shadow-sm">
+                        <span data-i18n="off-2-tag" class="text-xs font-bold text-copper uppercase tracking-wider">Healthcare &amp; Engineering Advisory Office</span>
+                        <h4 class="font-bold text-navy text-base mt-1">PROMED CONSULTING ENTERPRISE</h4>
+                        <p class="text-xs text-slate-600 mt-2">No 15, Jalan Sentral 23/10, Taman Nusa Sentral, Iskandar Puteri, Johor Bahru, Malaysia</p>
+                        <p class="text-xs text-slate-600 mt-2">Tel: +601123827298 | Email: Benjamin.promed@yahoo.com</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-12 text-center">
+                <button onclick="showPage('home')" data-i18n="btn-back-home" class="text-xs font-bold text-slate-500 hover:text-navy uppercase">&larr; Return to Home</button>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-navy text-slate-400 text-xs py-8 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 text-center">
+            <p class="font-semibold text-slate-200">JUST ARCHITECTURE | PROMED CONSULTING ENTERPRISE STRATEGIC JOINT PLATFORM</p>
+            <p data-i18n="footer-markets" class="mt-1">Markets: Singapore | Malaysia | SE Asia</p>
+            <p class="mt-4 text-[10px] text-slate-500">&copy; 2026 Integrated Platform. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <!-- INTERACTIVE ROUTING, MENU & TRANSLATION SCRIPT -->
+    <script>
+        const translations = {
+            en: {
+                "brand-tag": "STRATEGIC JOINT PLATFORM",
+                "nav-home": "HOME",
+                "nav-capabilities": "CAPABILITIES",
+                "nav-explore": "EXPLORE",
+                "nav-awards": "AWARDS",
+                "nav-publications": "PUBLICATIONS",
+                "nav-contact": "CONTACT",
+                "hero-tag": "Two Specialist Practices. One Integrated Platform. Flexible by Design Intent.",
+                "hero-title": "DESIGNING INTELLIGENT HEALTHCARE ENVIRONMENTS",
+                "hero-subtitle": "Synchronized Urban Master Planning, Medical Space Planning & Client-Side Engineering",
+                "btn-discover": "DISCOVER WHAT WE CREATE",
+                "btn-achieve": "TELL US WHAT YOU WANT TO ACHIEVE",
+                "quote-text": "\"By uniting architectural master planning natively with medical planning, engineering and clinical operational leadership, we eliminate costly mid-construction re-works and accelerate facility commissioning.\"",
+                "cap-tag": "Comprehensive Practice Scopes",
+                "cap-title": "DISCOVER WHAT WE CREATE",
+                "cap-sub": "End-to-end expertise spanning multi-disciplinary design, clinical engineering, and strategic development governance.",
+                "cap-1-title": "Architecture & Master Planning",
+                "cap-1-desc": "Town Planning, Township Master Planning, High-Density Commercial & Mixed-Use Developments.",
+                "cap-2-title": "Hospital Development & Medical Planning",
+                "cap-2-desc": "300-500 Bed Department Stacking, Clinical Spatial Layouts, Operational Flow Optimization.",
+                "cap-3-title": "Medical Equipment & Engineering Advisory",
+                "cap-3-desc": "Client-Side M&E Peer Review, Medical Gas Systems, Clean Air Isolation, Vendor Coordination.",
+                "cap-4-title": "Project Management & Governance",
+                "cap-4-desc": "Authority Submissions, MOH Licensing Oversight, Commissioning & Quality Assurance.",
+                "cap-footer-title": "Want to see our physical work and on-site engineering in action?",
+                "btn-visit-gallery": "VISIT OUR PHOTO & VIDEO GALLERY (EXPLORE) →",
+                "exp-tag": "Visual Portfolio",
+                "exp-title": "EXPLORE: GALLERY, VIDEOS & WORKING SNAPSHOTS",
+                "exp-sub": "A visual record of our healthcare projects, master planning developments, and on-site clinical coordination.",
+                "exp-sec-1": "1. Photo Gallery",
+                "exp-sec-2": "2. Video Showcase",
+                "exp-vid-1": "Intelligent Healthcare Facility Spatial Walkthrough",
+                "exp-vid-2": "Township Master Planning & Land Yield Optimization Flyover",
+                "exp-sec-3": "3. Working Snapshots & On-Site Engineering",
+                "exp-snap-1-tag": "Site Work Snapshot",
+                "exp-snap-1-title": "M&E Peer Review Inspections",
+                "exp-snap-1-desc": "Client-side inspection of medical gas infrastructure and backup UPS power grids.",
+                "exp-snap-2-tag": "Coordination Workshop",
+                "exp-snap-2-title": "Biomedical Equipment Integration",
+                "exp-snap-2-desc": "Harmonizing spatial shielding requirements with vendor technical equipment specs.",
+                "exp-snap-3-tag": "Planning Workshop",
+                "exp-snap-3-title": "Department Stacking Sessions",
+                "exp-snap-3-desc": "Synchronizing clinical flows between emergency departments, operating theaters, and ICUs.",
+                "btn-back-home": "← Return to Home",
+                "award-tag": "Recognition & Credentials",
+                "award-title": "AWARDS & ACCREDITATIONS",
+                "pub-tag": "Thought Leadership",
+                "pub-title": "PUBLICATIONS & KNOWLEDGE LIBRARY",
+                "pub-p1-tag": "Whitepaper",
+                "pub-p1-title": "Client-Side M&E Peer Review in Tertiary Hospitals",
+                "pub-p1-desc": "Mitigating operational risks and infrastructure rework in 300-500 bed acute care facilities.",
+                "pub-p2-desc": "Articles covering Town Planning, Medical Space Stacking, and MOH Licensing.",
+                "contact-tag": "Connect With Our Platform",
+                "contact-title": "TELL US WHAT YOU WANT TO ACHIEVE",
+                "contact-sub": "Target Markets: Singapore | Malaysia | SE Asia",
+                "form-title": "PROJECT ENQUIRY FORM",
+                "form-lbl-name": "Full Name",
+                "form-lbl-email": "Email Address",
+                "form-lbl-scope": "Required Scope (Check all that apply)",
+                "scope-1": "Master Planning & Town Planning",
+                "scope-2": "Architectural Design (Commercial / Residential / Mixed-Use)",
+                "scope-3": "Hospital Development & Medical Space Planning",
+                "scope-4": "Client-Side M&E Engineering Review & Equipment Advisory",
+                "scope-5": "Project Management & Governance",
+                "scope-6": "Full Integrated Advisory Package",
+                "form-lbl-obj": "Project Objectives",
+                "btn-submit": "SUBMIT ENQUIRY",
+                "off-1-tag": "Head Office (Architectural & Master Planning)",
+                "off-2-tag": "Healthcare & Engineering Advisory Office",
+                "footer-markets": "Markets: Singapore | Malaysia | SE Asia"
+            },
+            zh: {
+                "brand-tag": "战略联合平台",
+                "nav-home": "主页",
+                "nav-capabilities": "服务能力",
+                "nav-explore": "探索",
+                "nav-awards": "奖项",
+                "nav-publications": "出版物",
+                "nav-contact": "联系我们",
+                "hero-tag": "两个专业事务所。一个集成平台。灵活满足设计意图。",
+                "hero-title": "设计智慧医疗环境",
+                "hero-subtitle": "同步城市总体规划、医疗空间规划与业主端工程咨询",
+                "btn-discover": "探索我们的创作",
+                "btn-achieve": "告诉我们您的目标",
+                "quote-text": "“通过将建筑总体规划与医疗规划、工程及临床运营领导力有机结合，我们消除了施工中途昂贵的返工，加速了设施的交付运营。”",
+                "cap-tag": "全面业务范围",
+                "cap-title": "探索我们的创作",
+                "cap-sub": "涵盖多学科设计、临床工程和战略开发治理的全流程专业知识。",
+                "cap-1-title": "建筑与总体规划",
+                "cap-1-desc": "城镇规划、城镇总体规划、高密度商业及综合体开发。",
+                "cap-2-title": "医院建设与医疗规划",
+                "cap-2-desc": "300-500张床位科室层叠规划、临床空间布局、运营流程优化。",
+                "cap-3-title": "医疗设备与工程顾问",
+                "cap-3-desc": "业主端机电同行评审、医用气体系统、洁净空气隔离、供应商协调。",
+                "cap-4-title": "项目管理与治理",
+                "cap-4-desc": "政府部门报建、卫生部许可监督、竣工验收与质量保证。",
+                "cap-footer-title": "想了解我们的实际工程和现场技术配合？",
+                "btn-visit-gallery": "访问我们的照片与视频图库 (探索) →",
+                "exp-tag": "视觉作品集",
+                "exp-title": "探索：图库、视频与现场花絮",
+                "exp-sub": "记录我们医疗项目、总体规划开发与现场临床协调的视觉档案。",
+                "exp-sec-1": "1. 照片图库",
+                "exp-sec-2": "2. 视频展示",
+                "exp-vid-1": "智慧医疗设施空间三维漫游",
+                "exp-vid-2": "城镇总体规划与土地收益优化航拍",
+                "exp-sec-3": "3. 工作花絮与现场工程",
+                "exp-snap-1-tag": "现场工作花絮",
+                "exp-snap-1-title": "机电同行评审检查",
+                "exp-snap-1-desc": "医用气体基础设施和备用UPS电源格栅的业主端检查。",
+                "exp-snap-2-tag": "协调研讨会",
+                "exp-snap-2-title": "生物医学设备集成",
+                "exp-snap-2-desc": "协调空间屏蔽要求与设备厂商技术规格。",
+                "exp-snap-3-tag": "规划研讨会",
+                "exp-snap-3-title": "科室堆叠规划会议",
+                "exp-snap-3-desc": "同步急诊科、手术室和重症监护室之间的临床动线。",
+                "btn-back-home": "← 返回主页",
+                "award-tag": "认可与资质",
+                "award-title": "奖项与认证",
+                "pub-tag": "思想领导力",
+                "pub-title": "出版物与知识库",
+                "pub-p1-tag": "白皮书",
+                "pub-p1-title": "三级医院业主端机电同行评审",
+                "pub-p1-desc": "降低300-500张床位急救设施的运营风险与基础设施返工。",
+                "pub-p2-desc": "涵盖城镇规划、医疗空间堆叠和卫生部许可的相关文章。",
+                "contact-tag": "与我们的平台联系",
+                "contact-title": "告诉我们您的目标",
+                "contact-sub": "目标市场：新加坡 | 马来西亚 | 东南亚",
+                "form-title": "项目咨询表格",
+                "form-lbl-name": "姓名",
+                "form-lbl-email": "电子邮箱",
+                "form-lbl-scope": "所需服务范围（可多选）",
+                "scope-1": "总体规划与城镇规划",
+                "scope-2": "建筑设计（商业 / 住宅 / 综合体）",
+                "scope-3": "医院建设与医疗空间规划",
+                "scope-4": "业主端机电工程评审与设备顾问",
+                "scope-5": "项目管理与治理",
+                "scope-6": "全套集成顾问服务包",
+                "form-lbl-obj": "项目目标",
+                "btn-submit": "提交咨询",
+                "off-1-tag": "总部 (建筑与总体规划)",
+                "off-2-tag": "医疗与工程顾问办公室",
+                "footer-markets": "市场：新加坡 | 马来西亚 | 东南亚"
+            },
+            bm: {
+                "brand-tag": "PLATFORM STRATEGIK BERSAMA",
+                "nav-home": "UTAMA",
+                "nav-capabilities": "KEUPAYAAN",
+                "nav-explore": "TEROKA",
+                "nav-awards": "ANUGERAH",
+                "nav-publications": "PENERBITAN",
+                "nav-contact": "HUBUNGI",
+                "hero-tag": "Dua Kepakaran. Satu Platform Bersepadu. Fleksibel Mengikut Niat Reka Bentuk.",
+                "hero-title": "MEREKA BENTUK PERSEKITARAN PENJAGAAN KESIHATAN PINTAR",
+                "hero-subtitle": "Perancangan Induk Bandar, Perancangan Ruang Perubatan & Kejuruteraan Pihak Klien yang Diselaraskan",
+                "btn-discover": "TEROKAI CIPTAAN KAMI",
+                "btn-achieve": "BERITAHU KAMI HASRAT ANDA",
+                "quote-text": "\"Dengan menyatukan perancangan induk seni bina secara teras bersama perancangan perubatan, kejuruteraan dan kepimpinan operasi klinikal, kami menghapuskan kerja semula pertengahan pembinaan yang mahal dan mempercepatkan pentauliahan fasiliti.\"",
+                "cap-tag": "Skop Amalan Komprehensif",
+                "cap-title": "TEROKAI CIPTAAN KAMI",
+                "cap-sub": "Kepakaran menyeluruh merangkumi reka bentuk pelbagai disiplin, kejuruteraan klinikal, dan tatakelola pembangunan strategik.",
+                "cap-1-title": "Seni Bina & Perancangan Induk",
+                "cap-1-desc": "Perancangan Bandar, Perancangan Induk Bandar, Pembangunan Komersial Ketumpatan Tinggi & Pembangunan Bercampur.",
+                "cap-2-title": "Pembangunan Hospital & Perancangan Perubatan",
+                "cap-2-desc": "Pengagihan Jabatan 300-500 Katil, Susun Atur Ruang Klinikal, Pengoptimuman Aliran Operasi.",
+                "cap-3-title": "Peralatan Perubatan & Penasihat Kejuruteraan",
+                "cap-3-desc": "Semakan Rakan Sebilik M&E Pihak Klien, Sistem Gas Perubatan, Pengasingan Udara Bersih, Penyelarasan Pembekal.",
+                "cap-4-title": "Pengurusan Projek & Tatakelola",
+                "cap-4-desc": "Penyerahan Pihak Berkuasa, Pengawasan Pengeluaran Lesen KKM, Pentauliahan & Jaminan Kualiti.",
+                "cap-footer-title": "Injin melihat hasil kerja fizikal dan kejuruteraan di tapak kami?",
+                "btn-visit-gallery": "LAWATI GALERI FOTO & VIDEO KAMI (TEROKA) →",
+                "exp-tag": "Portfolio Visual",
+                "exp-title": "TEROKA: GALERI, VIDEO & GAMBAR KERJA TAPAK",
+                "exp-sub": "Rekod visual projek penjagaan kesihatan, pembangunan perancangan induk, dan penyelarasan klinikal di tapak.",
+                "exp-sec-1": "1. Galeri Foto",
+                "exp-sec-2": "2. Pameran Video",
+                "exp-vid-1": "Laluan Ruang 3D Fasiliti Penjagaan Kesihatan Pintar",
+                "exp-vid-2": "Perancangan Induk Bandar & Pengoptimuman Hasil Tanah",
+                "exp-sec-3": "3. Gambar Kerja Tapak & Kejuruteraan",
+                "exp-snap-1-tag": "Gambar Kerja Tapak",
+                "exp-snap-1-title": "Pemeriksaan Semakan M&E",
+                "exp-snap-1-desc": "Pemeriksaan pihak klien untuk infrastruktur gas perubatan dan grid kuasa UPS sandaran.",
+                "exp-snap-2-tag": "Bengkel Penyelarasan",
+                "exp-snap-2-title": "Integrasi Peralatan Biomedikal",
+                "exp-snap-2-desc": "Menyelaraskan keperluan perlindungan ruang dengan spesifikasi teknikal peralatan pembekal.",
+                "exp-snap-3-tag": "Bengkel Perancangan",
+                "exp-snap-3-title": "Sesi Pengagihan Jabatan",
+                "exp-snap-3-desc": "Menyelaraskan aliran klinikal antara jabatan kecemasan, dewan bedah, dan ICU.",
+                "btn-back-home": "← Kembali ke Utama",
+                "award-tag": "Pengiktirafan & Kelayakan",
+                "award-title": "ANUGERAH & AKREDITASI",
+                "pub-tag": "Kepimpinan Pemikiran",
+                "pub-title": "PENERBITAN & PERPUSTAKAAN PENGETAHUAN",
+                "pub-p1-tag": "Kertas Putih",
+                "pub-p1-title": "Semakan M&E Pihak Klien di Hospital Tertier",
+                "pub-p1-desc": "Mengurangkan risiko operasi dan kerja semula infrastruktur di fasiliti penjagaan akut 300-500 katil.",
+                "pub-p2-desc": "Artikel merangkumi Perancangan Bandar, Pengagihan Ruang Perubatan, dan Perlesenan KKM.",
+                "contact-tag": "Hubungi Platform Kami",
+                "contact-title": "BERITAHU KAMI HASRAT ANDA",
+                "contact-sub": "Pasaran Sasaran: Singapura | Malaysia | Asia Tenggara",
+                "form-title": "BORANG PERTANYAAN PROJEK",
+                "form-lbl-name": "Nama Penuh",
+                "form-lbl-email": "Alamat E-mel",
+                "form-lbl-scope": "Skop Diperlukan (Tanda semua yang berkenaan)",
+                "scope-1": "Perancangan Induk & Perancangan Bandar",
+                "scope-2": "Reka Bentuk Seni Bina (Komersial / Kediaman / Bercampur)",
+                "scope-3": "Pembangunan Hospital & Perancangan Ruang Perubatan",
+                "scope-4": "Semakan Kejuruteraan M&E Pihak Klien & Penasihat Peralatan",
+                "scope-5": "Pengurusan Projek & Tatakelola",
+                "scope-6": "Pakej Penasihat Bersepadu Sepenuhnya",
+                "form-lbl-obj": "Objektif Projek",
+                "btn-submit": "HANTAR PERTANYAAN",
+                "off-1-tag": "Ibu Pejabat (Seni Bina & Perancangan Induk)",
+                "off-2-tag": "Pejabat Penasihat Penjagaan Kesihatan & Kejuruteraan",
+                "footer-markets": "Pasaran: Singapura | Malaysia | Asia Tenggara"
+            },
+            vn: {
+                "brand-tag": "NỀN TẢNG LIÊN DOANH CHIẾN LƯỢC",
+                "nav-home": "TRANG CHỦ",
+                "nav-capabilities": "NĂNG LỰC",
+                "nav-explore": "KHÁM PHÁ",
+                "nav-awards": "GIẢI THƯỞNG",
+                "nav-publications": "ẤN PHẨM",
+                "nav-contact": "LIÊN HỆ",
+                "hero-tag": "Hai Đơn Vị Chuyên Khoa. Một Nền Tảng Tích Hợp. Linh Hoạt Theo Ý Đồ Thiết Kế.",
+                "hero-title": "THIẾT KẾ MÔI TRƯỜNG Y TẾ THÔNG MINH",
+                "hero-subtitle": "Quy Hoạch Tổng Thể Đô Thị, Quy Hoạch Không Gian Y Tế & Kỹ Thuật Phía Chủ Đầu Tư Đồng Bộ",
+                "btn-discover": "KHÁM PHÁ SẢN PHẨM CỦA CHÚNG TÔI",
+                "btn-achieve": "CHIA SẺ MỤC TIÊU CỦA BẠN",
+                "quote-text": "\"Bằng cách kết hợp quy hoạch kiến trúc tổng thể với quy hoạch y tế, kỹ thuật và vận hành lâm sàng, chúng tôi loại bỏ rủi ro sửa chữa tốn kém trong quá trình thi công và đẩy nhanh tiến độ đưa công trình vào hoạt động.\"",
+                "cap-tag": "Phạm Vi Hoạt Động Toàn Diện",
+                "cap-title": "KHÁM PHÁ SẢN PHẨM CỦA CHÚNG TÔI",
+                "cap-sub": "Chuyên môn toàn diện từ thiết kế đa ngành, kỹ thuật lâm sàng đến quản trị phát triển chiến lược.",
+                "cap-1-title": "Kiến Trúc & Quy Hoạch Tổng Thể",
+                "cap-1-desc": "Quy hoạch đô thị, Quy hoạch tổng thể khu đô thị, Phát triển thương mại mật độ cao & Khu phức hợp.",
+                "cap-2-title": "Phát Triển Bệnh Viện & Quy Hoạch Y Tế",
+                "cap-2-desc": "Quy hoạch phân khu chức năng 300-500 giường, Bố trí không gian lâm sàng, Tối ưu hóa luồng vận hành.",
+                "cap-3-title": "Tư Vấn Thiết Bị Y Tế & Kỹ Thuật M&E",
+                "cap-3-desc": "Thẩm tra M&E phía Chủ đầu tư, Hệ thống khí y tế, Cách ly không khí sạch, Điều phối nhà cung cấp.",
+                "cap-4-title": "Quản Lý Dự Án & Quản Trị",
+                "cap-4-desc": "Trình duyệt cơ quan nhà nước, Giám sát cấp phép Bộ Y tế, Nghiệm thu & Đảm bảo chất lượng.",
+                "cap-footer-title": "Bạn muốn xem công trình thực tế và kỹ thuật tại hiện trường?",
+                "btn-visit-gallery": "GHI THĂM THƯ VIỆN ẢNH & VIDEO (KHÁM PHÁ) →",
+                "exp-tag": "Hồ Sơ Năng Lực Hình Ảnh",
+                "exp-title": "KHÁM PHÁ: THƯ VIỆN ẢNH, VIDEO & HÌNH ẢNH THỰC TẾ",
+                "exp-sub": "Tư liệu hình ảnh về các dự án y tế, quy hoạch tổng thể và điều phối lâm sàng tại hiện trường.",
+                "exp-sec-1": "1. Thư Viện Ảnh",
+                "exp-sec-2": "2. Video Giới Thiệu",
+                "exp-vid-1": "Mô Phỏng Không Gian 3D Cơ Sở Y Tế Thông Minh",
+                "exp-vid-2": "Quy Hoạch Tổng Thể Khu Đô Thị & Tối Ưu Hóa Hiệu Quả Sử Dụng Đất",
+                "exp-sec-3": "3. Hình Ảnh Công Việc & Kỹ Thuật Hiện Trường",
+                "exp-snap-1-tag": "Hình Ảnh Hiện Trường",
+                "exp-snap-1-title": "Kiểm Tra Thẩm Tra M&E",
+                "exp-snap-1-desc": "Kiểm tra phía chủ đầu tư đối với hạ tầng khí y tế và hệ thống điện dự phòng UPS.",
+                "exp-snap-2-tag": "Hội Thảo Điều Phối",
+                "exp-snap-2-title": "Tích Hợp Thiết Bị Sinh Học Y Tế",
+                "exp-snap-2-desc": "Hài hòa yêu cầu chắn bức xạ không gian với thông số kỹ thuật của nhà cung cấp.",
+                "exp-snap-3-tag": "Hội Thảo Quy Hoạch",
+                "exp-snap-3-title": "Phiên Sắp Xếp Phân Khu Chức Năng",
+                "exp-snap-3-desc": "Đồng bộ luồng di chuyển lâm sàng giữa khoa cấp cứu, phòng mổ và ICU.",
+                "btn-back-home": "← Trở về Trang chủ",
+                "award-tag": "Công Nhận & Chứng Nhận",
+                "award-title": "GIẢI THƯỞNG & CHỨNG NHẬN",
+                "pub-tag": "Định Hướng Tư Duy",
+                "pub-title": "ẤN PHẨM & THƯ VIỆN KIẾN THỨC",
+                "pub-p1-tag": "Báo Cáo Chuyên Đề",
+                "pub-p1-title": "Thẩm Tra M&E Phía Chủ Đầu Tư Tại Bệnh Viện Tuyến Tỉnh",
+                "pub-p1-desc": "Giảm thiểu rủi ro vận hành và sửa chữa hạ tầng tại cơ sở cấp cứu 300-500 giường.",
+                "pub-p2-desc": "Các bài viết về Quy hoạch đô thị, Bố trí không gian y tế và Cấp phép Bộ Y tế.",
+                "contact-tag": "Kết Nối Với Nền Tảng Của Chúng Tôi",
+                "contact-title": "CHIA SẺ MỤC TIÊU CỦA BẠN",
+                "contact-sub": "Thị Trường Mục Tiêu: Singapore | Malaysia | Đông Nam Á",
+                "form-title": "MẪU ĐĂNG KÝ TƯ VẤN DỰ ÁN",
+                "form-lbl-name": "Họ và Tên",
+                "form-lbl-email": "Địa Chỉ Email",
+                "form-lbl-scope": "Phạm Vi Yêu Cầu (Chọn tất cả các mục phù hợp)",
+                "scope-1": "Quy Hoạch Tổng Thể & Quy Hoạch Đô Thị",
+                "scope-2": "Thiết Kế Kiến Trúc (Thương Mại / Nhà Ở / Phức Hợp)",
+                "scope-3": "Phát Triển Bệnh Viện & Quy Hoạch Không Gian Y Tế",
+                "scope-4": "Thẩm Tra Kỹ Thuật M&E Phía Chủ Đầu Tư & Tư Vấn Thiết Bị",
+                "scope-5": "Quản Lý Dự Án & Quản Trị",
+                "scope-6": "Gói Tư Vấn Tích Hợp Toàn Diện",
+                "form-lbl-obj": "Mục Tiêu Dự Án",
+                "btn-submit": "GỬI YÊU CẦU TƯ VẤN",
+                "off-1-tag": "Trụ Sở Chính (Kiến Trúc & Quy Hoạch Tổng Thể)",
+                "off-2-tag": "Văn Phòng Tư Vấn Y Tế & Kỹ Thuật",
+                "footer-markets": "Thị trường: Singapore | Malaysia | Đông Nam Á"
+            }
+        };
+
+        function changeLanguage(lang) {
+            const langData = translations[lang];
+            if (!langData) return;
+
+            const elements = document.querySelectorAll('[data-i18n]');
+            elements.forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (langData[key]) {
+                    el.textContent = langData[key];
+                }
+            });
+        }
+
+        function showPage(pageId) {
+            // Hide all pages
+            const pages = document.querySelectorAll('.page-content');
+            pages.forEach(function(page) {
+                page.classList.add('hidden');
+            });
+
+            // Show selected page
+            const targetPage = document.getElementById('page-' + pageId);
+            if (targetPage) {
+                targetPage.classList.remove('hidden');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+
+            // Update active state on menu buttons
+            const menuButtons = document.querySelectorAll('#mobile-menu-panel button');
+            menuButtons.forEach(function(btn) {
+                btn.classList.remove('text-copper', 'bg-navy-light');
+                btn.classList.add('text-slate-200');
+            });
+
+            const activeMenuBtn = document.getElementById('menu-' + pageId);
+            if (activeMenuBtn) {
+                activeMenuBtn.classList.add('text-copper', 'bg-navy-light');
+                activeMenuBtn.classList.remove('text-slate-200');
+            }
+        }
+
+        /* SLIDE-OUT MENU CONTROLS */
+        function toggleMobileMenu() {
+            const panel = document.getElementById('mobile-menu-panel');
+            const overlay = document.getElementById('mobile-menu-overlay');
+
+            if (panel.classList.contains('translate-x-full')) {
+                // Open menu
+                panel.classList.remove('translate-x-full');
+                overlay.classList.remove('hidden');
+            } else {
+                // Close menu
+                panel.classList.add('translate-x-full');
+                overlay.classList.add('hidden');
+            }
+        }
+
+        function selectAndClose(pageId) {
+            showPage(pageId);
+            toggleMobileMenu();
+        }
+    </script>
+</body>
+</html>
+
+    </div>
+
+    <script>
+        // Set your temporary testing password here
+        const TEST_PASSWORD = "preview2026!"; 
+
+        // Auto-unlock if previously unlocked in this session
+        if (sessionStorage.getItem("site_unlocked") === "true") {
+            unlockSite();
+        }
+
+        function checkPassword() {
+            const entered = document.getElementById("pass-input").value;
+            if (entered === TEST_PASSWORD) {
+                sessionStorage.setItem("site_unlocked", "true");
+                unlockSite();
+            } else {
+                document.getElementById("error-msg").style.display = "block";
+            }
+        }
+
+        function handleKeyPress(e) {
+            if (e.key === "Enter") {
+                checkPassword();
+            }
+        }
+
+        function unlockSite() {
+            document.getElementById("login-overlay").style.display = "none";
+            document.getElementById("protected-content").style.display = "block";
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,188 @@
+/* ==========================================================================
+   JUST ARCHITECTURE | PROMED CONSULTING ENTERPRISE
+   STRATEGIC JOINT PLATFORM - CORE STYLESHEET
+   ========================================================================== */
+
+:root {
+  --navy-dark: #050c17;
+  --navy-primary: #0b192c;
+  --navy-mid: #13243d;
+  --navy-light: #1e3354;
+  --navy-subtle: #2b456f;
+  
+  --copper-gold: #c48e53;
+  --copper-hover: #a6733d;
+  --copper-accent: #dfa86e;
+  --copper-tint: rgba(196, 142, 83, 0.12);
+  --copper-border: rgba(196, 142, 83, 0.35);
+
+  --slate-bg: #f8fafc;
+  --slate-card: #ffffff;
+  --slate-border: #e2e8f0;
+  --slate-text: #334155;
+  --slate-muted: #64748b;
+  --slate-dark: #0f172a;
+
+  --font-heading: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-body: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+/* Base resets & typography */
+html {
+  scroll-behavior: smooth;
+  font-family: var(--font-body);
+  color: var(--slate-text);
+  background-color: var(--slate-bg);
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--navy-dark);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--copper-gold);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--copper-hover);
+}
+
+/* Text glow & shadows */
+.text-glow {
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.85);
+}
+.text-glow-copper {
+  text-shadow: 0 0 15px rgba(196, 142, 83, 0.4);
+}
+.box-glow-copper {
+  box-shadow: 0 8px 30px rgba(196, 142, 83, 0.2);
+}
+
+/* Ken Burns Hero Effect */
+@keyframes kenburns-1 {
+  0% {
+    transform: scale(1) translate(0%, 0%);
+  }
+  50% {
+    transform: scale(1.1) translate(-1.5%, -1%);
+  }
+  100% {
+    transform: scale(1.05) translate(1%, -0.5%);
+  }
+}
+
+@keyframes kenburns-2 {
+  0% {
+    transform: scale(1.05) translate(1%, 0.5%);
+  }
+  50% {
+    transform: scale(1.12) translate(-1%, -1.5%);
+  }
+  100% {
+    transform: scale(1) translate(0%, 0%);
+  }
+}
+
+.animate-kenburns-1 {
+  animation: kenburns-1 24s ease-in-out infinite alternate;
+}
+
+.animate-kenburns-2 {
+  animation: kenburns-2 24s ease-in-out infinite alternate;
+}
+
+/* Page switching transition */
+.page-content {
+  opacity: 1;
+  transition: opacity 0.25s cubic-bezier(0.4, 0, 0.2, 1), transform 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.page-content.hidden-view {
+  display: none !important;
+  opacity: 0;
+  transform: translateY(8px);
+}
+
+/* Active Navigation Indicators */
+.nav-link {
+  position: relative;
+  transition: all 0.2s ease;
+}
+
+.nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background-color: var(--copper-gold);
+  transition: width 0.25s ease;
+}
+
+.nav-link:hover::after,
+.nav-link.active::after {
+  width: 100%;
+}
+
+.nav-link.active {
+  color: var(--copper-gold) !important;
+}
+
+/* Card hover transitions */
+.hover-card-elevate {
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+}
+.hover-card-elevate:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 14px 28px rgba(11, 25, 44, 0.12);
+  border-color: var(--copper-gold);
+}
+
+/* Interactive Filter Pill Buttons */
+.filter-btn {
+  transition: all 0.2s ease;
+}
+.filter-btn.active {
+  background-color: var(--copper-gold) !important;
+  color: var(--navy-dark) !important;
+  border-color: var(--copper-gold) !important;
+  font-weight: 700 !important;
+}
+
+/* Modal styles */
+#projectModal {
+  transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+#projectModal.modal-open {
+  opacity: 1;
+  visibility: visible;
+}
+#projectModal .modal-content {
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  transform: scale(0.95) translateY(10px);
+}
+#projectModal.modal-open .modal-content {
+  transform: scale(1) translateY(0);
+}
+
+/* Responsive badges and chips */
+.badge-gold {
+  background: rgba(196, 142, 83, 0.12);
+  color: #c48e53;
+  border: 1px solid rgba(196, 142, 83, 0.3);
+}
+
+.badge-navy {
+  background: rgba(11, 25, 44, 0.08);
+  color: #0b192c;
+  border: 1px solid rgba(11, 25, 44, 0.2);
+}
